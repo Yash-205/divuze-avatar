@@ -1,0 +1,31 @@
+[project]
+name = "divuze-avatar"
+version = "0.1.0"
+description = "Photos to a 3D cartoon avatar, and garment try-on on it"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.6", "transformers>=5.0", "safetensors", "numpy", "opencv-python-headless", "pillow",
+  "fastapi", "uvicorn", "python-multipart", "diffusers>=0.36", "huggingface-hub"]
+
+[project.optional-dependencies]
+train = ["pyarrow", "pycocotools"]
+dev = ["pytest", "ruff", "httpx"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["avatar*"]
+
+[tool.setuptools.package-data]
+avatar = ["static/*", "samples/*"]
+
+[tool.ruff]
+line-length = 115
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/build.py" = ["E501"]

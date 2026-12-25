@@ -1,0 +1,12 @@
+{
+  "name": "divuze-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "test": "node --test"
+  },
+  "dependencies": { "@fontsource-variable/gabarito": "^5.2.0", "three": "^0.188.0" },
+  "devDependencies": { "esbuild": "^0.28.0" }
+}
